@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AntiEstafas</title>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; manifest-src 'self'; worker-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'" />
+  <meta name="theme-color" content="#0f4c81" />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" href="icon.svg" type="image/svg+xml" />
+</head>
+<body>
+  <header class="header">
+    <h1>Escudo AntiEstafas</h1>
+    <p id="progreso" aria-live="polite">Aprende a reconocer señales</p>
+  </header>
+
+  <main class="container">
+    <section id="pantalla-inicio" class="card" tabindex="-1" aria-labelledby="titulo-inicio">
+      <h2 id="titulo-inicio">¿Sabes detectar una estafa?</h2>
+      <p>Practica con situaciones cotidianas y aprende a verificar antes de actuar.</p>
+      <form id="form-inicio" class="form-inicio">
+        <label for="nombre-usuario">Tu nombre</label>
+        <input id="nombre-usuario" type="text" maxlength="40" placeholder="Escribe tu nombre" autocomplete="name" required />
+        <button id="btn-empezar" class="btn btn-primario" type="submit">Ingresar</button>
+      </form>
+      <p class="privacidad">Tu nombre solo se usa durante esta sesión. No se guarda ni se envía.</p>
+    </section>
+
+    <section id="pantalla-categorias" class="oculto" tabindex="-1" aria-labelledby="saludo-bienvenida">
+      <div class="card bienvenida">
+        <h2 id="saludo-bienvenida">¡Bienvenido!</h2>
+        <p>Elige por dónde quieres empezar.</p>
+      </div>
+      <button id="btn-todos" class="btn btn-primario btn-todos">Practicar todos los casos</button>
+      <button id="btn-guia" class="btn btn-secundario">¿Y si ya caí?</button>
+      <div id="categorias" class="categorias"></div>
+    </section>
+
+    <section id="pantalla-juego" class="oculto" tabindex="-1" aria-labelledby="categoria">
+      <button id="btn-salir" class="btn btn-secundario btn-salir">Volver a categorías</button>
+      <div class="badge" id="categoria">Categoría</div>
+      <div class="chat-burbuja">
+        <span class="remitente" id="remitente">Remitente</span>
+        <p id="mensaje"></p>
+      </div>
+
+      <p class="pregunta">¿Qué harías en esta situación?</p>
+      <div id="opciones" class="opciones" role="group" aria-label="Opciones de respuesta"></div>
+
+      <div id="resultado" class="resultado oculto" aria-live="polite" aria-atomic="true">
+        <h3 id="resultado-titulo" tabindex="-1"></h3>
+        <p id="resultado-texto"></p>
+        <p id="resultado-fuente" class="resultado-fuente"></p>
+        <button id="btn-siguiente" class="btn btn-primario">Siguiente caso</button>
+      </div>
+    </section>
+
+    <section id="pantalla-guia" class="card oculto" tabindex="-1" aria-labelledby="titulo-guia">
+      <h2 id="titulo-guia">¿Y si ya caíste en una estafa?</h2>
+      <ol class="pasos-guia">
+        <li><strong>Contacta a tu banco de inmediato</strong> usando el número de la tarjeta o la aplicación oficial. Pide bloquear tarjetas, cuentas o transferencias afectadas.</li>
+        <li><strong>Cambia tus claves</strong> desde un dispositivo confiable, empezando por el correo y la banca. Activa la verificación en dos pasos y cierra sesiones desconocidas.</li>
+        <li><strong>Guarda las pruebas:</strong> mensajes, números, recibos, enlaces y fechas. No borres la conversación y no envíes más dinero.</li>
+        <li><strong>Denuncia ante las autoridades</strong> de tu país. En Venezuela, consulta los canales oficiales del CICPC; para incidentes relacionados con entidades financieras, verifica también los canales oficiales de Sudeban.</li>
+        <li><strong>Desconfía de quien prometa recuperar tu dinero</strong> a cambio de un pago anticipado. Puede ser una segunda estafa.</li>
+      </ol>
+      <p class="privacidad">La institución competente depende del país. Confirma siempre sus datos de contacto en sitios oficiales.</p>
+      <button id="btn-guia-volver" class="btn btn-primario">Volver a categorías</button>
+    </section>
+
+    <section id="pantalla-final" class="card oculto" tabindex="-1" aria-labelledby="titulo-final">
+      <h2 id="titulo-final">¡Práctica completada!</h2>
+      <p id="puntaje-final"></p>
+      <div id="repaso-errores" class="repaso-errores"></div>
+      <button id="btn-reiniciar" class="btn btn-primario">Volver a practicar</button>
+    </section>
+  </main>
+
+  <script src="casos.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
